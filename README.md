@@ -1,8 +1,8 @@
 # HashiCorp Vault Series
 
-ဒီ Folder မှာ HashiCorp Vault Video Series အတွက် Lesson Notes နဲ့ Hands-on Labs တွေကို စုစည်းထားပါတယ်။ Series အတွင်းမှာ Vault ရဲ့ အခြေခံ Concept တွေကနေ Local Server Setup, KV v2 Secret Management နဲ့ Userpass Authentication အထိ အဆင့်လိုက် လေ့လာနိုင်ပါတယ်။
+This folder contains lesson notes and hands-on labs for the HashiCorp Vault video series. The lessons cover Vault fundamentals, setting up a local server, managing KV v2 secrets, and configuring Userpass authentication.
 
-> ဒီ Series က Learning နဲ့ Local Lab အတွက် ရည်ရွယ်ပါတယ်။ Notes ထဲက Local HTTP Setup, Root Token နဲ့ Sample Credentials တွေကို Production Environment မှာ မသုံးပါနဲ့။
+> Keep the HTTP configuration, root token, and sample credentials in these notes confined to the local training lab.
 
 ## Series Contents
 
