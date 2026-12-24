@@ -1,0 +1,140 @@
+# HashiCorp Vault Series
+
+ဒီ Folder မှာ HashiCorp Vault Video Series အတွက် Lesson Notes နဲ့ Hands-on Labs တွေကို စုစည်းထားပါတယ်။ Series အတွင်းမှာ Vault ရဲ့ အခြေခံ Concept တွေကနေ Local Server Setup, KV v2 Secret Management နဲ့ Userpass Authentication အထိ အဆင့်လိုက် လေ့လာနိုင်ပါတယ်။
+
+> ဒီ Series က Learning နဲ့ Local Lab အတွက် ရည်ရွယ်ပါတယ်။ Notes ထဲက Local HTTP Setup, Root Token နဲ့ Sample Credentials တွေကို Production Environment မှာ မသုံးပါနဲ့။
+
+## Series Contents
+
+| Video | Topic | Notes |
+| --- | --- | --- |
+| Day 1 | Introduction to Vault and secret management fundamentals | [Notes](./day-1.md) — coming soon |
+| Day 2 | Install, configure, initialize, seal, and unseal Vault with Raft storage | [Notes](./day-2.md) |
+| Day 3 | Enable and use the KV v2 secrets engine | [Notes](./day-3.md) — coming soon |
+| Day 4 | Manage versioned KV v2 secrets with the Vault CLI | [Notes](./day-4.md) |
+| Day 5 | Enable Userpass authentication and log in as a local user | [Notes](./day-5.md) |
+
+## What You Will Learn
+
+- Why applications need centralized secret management
+- How Vault protects secrets and controls access
+- How to install Vault on macOS with Homebrew
+- How to run a local Vault server using Integrated Storage (Raft)
+- The difference between initialization, sealing, unsealing, and login
+- How to create, read, update, version, delete, and restore KV v2 secrets
+- How to enable the Userpass authentication method and create a user
+- Why production workloads should use scoped policies and authentication instead of the Root Token
+
+## Prerequisites
+
+- macOS with [Homebrew](https://brew.sh/) installed
+- A terminal and basic command-line knowledge
+- A text editor
+- A modern web browser for the Vault UI
+
+Vault itself is installed during Day 2.
+
+## Recommended Learning Order
+
+Read and complete the lessons in numerical order because later labs reuse the Vault server and data created earlier:
+
+```text
+Day 1: Concepts
+   ↓
+Day 2: Local Vault server with Raft
+   ↓
+Day 3: KV v2 secrets engine
+   ↓
+Day 4: KV v2 CLI operations and versioning
+   ↓
+Day 5: Userpass authentication
+```
+
+For each lesson:
+
+1. Read the complete note before running commands.
+2. Keep the Vault server running in one terminal.
+3. Run Vault CLI commands from a second terminal.
+4. Check `vault status` before continuing a lab.
+5. Keep all real keys, tokens, and passwords out of Git, screenshots, and recordings.
+
+## Local Lab Overview
+
+The labs use a local Vault server with this general setup:
+
+| Setting | Value |
+| --- | --- |
+| Vault API | `http://127.0.0.1:8200` |
+| Vault UI | `http://127.0.0.1:8200/ui/` |
+| Configuration | `~/vault-lab/vault.hcl` |
+| Storage | Integrated Storage (Raft) |
+| Raft data | `~/vault-lab/vault-data/` |
+| KV v2 mount | `kv/` |
+
+Before using the CLI in a new terminal session, set the Vault address:
+
+```bash
+export VAULT_ADDR="http://127.0.0.1:8200"
+vault status
+```
+
+## Important Lab Notes
+
+### Unseal key count
+
+Day 2 initializes Vault with one key share and a threshold of one:
+
+```bash
+vault operator init -key-shares=1 -key-threshold=1
+```
+
+With that setup, run `vault operator unseal` once and enter the single Unseal Key. If you initialized Vault with the common five-share, three-key threshold instead, enter three different key shares as described in Day 4. Always follow the threshold shown by `vault status` for your own Vault instance.
+
+### KV mount path
+
+The KV v2 labs use the `kv/` mount. Verify it before Day 4 or Day 5:
+
+```bash
+vault secrets list -detailed
+```
+
+The example secret used by the CLI lab is:
+
+```text
+kv/myapp/cli-demo
+```
+
+### Authentication versus authorization
+
+Day 5 creates a `developer` user with Userpass. Creating a user lets that user authenticate, but it does not automatically grant access to secrets. Secret access requires a suitable Vault policy attached to the user's token. Policy creation and least-privilege authorization are intended for a later lesson.
+
+## Security Warnings
+
+- Never commit an Unseal Key, Root Token, application token, or real password.
+- Do not pass sensitive values directly on the command line when Vault can prompt for them.
+- Use the Initial Root Token only for this isolated training lab.
+- Do not expose port `8200` to the internet.
+- The lab disables TLS and listens on localhost; this is not a production configuration.
+- Use TLS, scoped policies, appropriate authentication, auditing, and a planned seal/unseal strategy in production.
+
+## Notes Structure
+
+```text
+vault/
+├── README.md
+├── day-1.md
+├── day-2.md
+├── day-3.md
+├── day-4.md
+└── day-5.md
+```
+
+## Official References
+
+- [Vault documentation](https://developer.hashicorp.com/vault/docs)
+- [Install Vault](https://developer.hashicorp.com/vault/install)
+- [Vault server configuration](https://developer.hashicorp.com/vault/docs/configuration)
+- [Integrated Storage (Raft)](https://developer.hashicorp.com/vault/docs/configuration/storage/raft)
+- [KV secrets engine](https://developer.hashicorp.com/vault/docs/secrets/kv)
+- [Userpass authentication](https://developer.hashicorp.com/vault/docs/auth/userpass)
+
