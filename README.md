@@ -1,6 +1,6 @@
 # HashiCorp Vault Series
 
-This folder contains lesson notes and hands-on labs for the HashiCorp Vault video series. The lessons cover Vault fundamentals, setting up a local server, managing KV v2 secrets, and configuring Userpass authentication.
+This folder contains lesson notes and hands-on labs for the HashiCorp Vault video series. The lessons cover Vault fundamentals, setting up a local server, managing KV v2 secrets, configuring Userpass authentication, and controlling access with Vault policies.
 
 > Keep the HTTP configuration, root token, and sample credentials in these notes confined to the local training lab.
 
@@ -13,6 +13,7 @@ This folder contains lesson notes and hands-on labs for the HashiCorp Vault vide
 | Day 3 | Enable and use the KV v2 secrets engine | [Notes](./day-3.md) — coming soon |
 | Day 4 | Manage versioned KV v2 secrets with the Vault CLI | [Notes](./day-4.md) |
 | Day 5 | Enable Userpass authentication and log in as a local user | [Notes](./day-5.md) |
+| Day 6 | Create and test Vault policies that grant development access and deny production access | [Notes](./day-6.md) |
 
 ## What You Will Learn
 
@@ -23,6 +24,7 @@ This folder contains lesson notes and hands-on labs for the HashiCorp Vault vide
 - The difference between initialization, sealing, unsealing, and login
 - How to create, read, update, version, delete, and restore KV v2 secrets
 - How to enable the Userpass authentication method and create a user
+- How to assign a policy to a Userpass account, verify its token capabilities, and remove delete access
 - Why production workloads should use scoped policies and authentication instead of the Root Token
 
 ## Prerequisites
@@ -48,6 +50,8 @@ Day 3: KV v2 secrets engine
 Day 4: KV v2 CLI operations and versioning
    ↓
 Day 5: Userpass authentication
+   ↓
+Day 6: Vault policies and access control
 ```
 
 For each lesson:
@@ -92,7 +96,7 @@ With that setup, run `vault operator unseal` once and enter the single Unseal Ke
 
 ### KV mount path
 
-The KV v2 labs use the `kv/` mount. Verify it before Day 4 or Day 5:
+The KV v2 labs use the `kv/` mount. Verify it before starting the labs in Days 4–6:
 
 ```bash
 vault secrets list -detailed
@@ -106,7 +110,7 @@ kv/myapp/cli-demo
 
 ### Authentication versus authorization
 
-Day 5 creates a `developer` user with Userpass. Creating a user lets that user authenticate, but it does not automatically grant access to secrets. Secret access requires a suitable Vault policy attached to the user's token. Policy creation and least-privilege authorization are intended for a later lesson.
+Day 5 creates a `developer` user with Userpass. Day 6 assigns a policy to that account, verifies access to development secrets and denial of access to production secrets, then removes the delete capability and tests the updated permissions.
 
 ## Security Warnings
 
@@ -126,7 +130,8 @@ vault/
 ├── day-2.md
 ├── day-3.md
 ├── day-4.md
-└── day-5.md
+├── day-5.md
+└── day-6.md
 ```
 
 ## Official References
