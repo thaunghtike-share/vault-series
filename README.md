@@ -1,6 +1,6 @@
 # HashiCorp Vault Series
 
-This folder contains lesson notes and hands-on labs for the HashiCorp Vault video series. The lessons cover Vault fundamentals, setting up a local server, managing KV v2 secrets, configuring Userpass authentication, and controlling access with Vault policies.
+This folder contains lesson notes and hands-on labs for the HashiCorp Vault video series. The lessons cover Vault fundamentals, setting up a local server, managing KV v2 secrets, configuring Userpass authentication, controlling access with Vault policies, and managing tokens.
 
 > Keep the HTTP configuration, root token, and sample credentials in these notes confined to the local training lab.
 
@@ -14,6 +14,7 @@ This folder contains lesson notes and hands-on labs for the HashiCorp Vault vide
 | Day 4 | Manage versioned KV v2 secrets with the Vault CLI | [Notes](./day-4.md) |
 | Day 5 | Enable Userpass authentication and log in as a local user | [Notes](./day-5.md) |
 | Day 6 | Create and test Vault policies that grant development access and deny production access | [Notes](./day-6.md) |
+| Day 7 | Create, inspect, renew, and revoke Vault tokens, and test token expiration | [Notes](./day-7.md) |
 
 ## What You Will Learn
 
@@ -25,6 +26,7 @@ This folder contains lesson notes and hands-on labs for the HashiCorp Vault vide
 - How to create, read, update, version, delete, and restore KV v2 secrets
 - How to enable the Userpass authentication method and create a user
 - How to assign a policy to a Userpass account, verify its token capabilities, and remove delete access
+- How to issue short-lived tokens, check their remaining lifetime, and test access after expiration
 - Why production workloads should use scoped policies and authentication instead of the Root Token
 
 ## Prerequisites
@@ -52,6 +54,8 @@ Day 4: KV v2 CLI operations and versioning
 Day 5: Userpass authentication
    ↓
 Day 6: Vault policies and access control
+   ↓
+Day 7: Vault token management
 ```
 
 For each lesson:
@@ -112,6 +116,8 @@ kv/myapp/cli-demo
 
 Day 5 creates a `developer` user with Userpass. Day 6 assigns a policy to that account, verifies access to development secrets and denial of access to production secrets, then removes the delete capability and tests the updated permissions.
 
+Day 7 reuses the `developer` account, `developer-policy`, and the development database secret from Day 6 to test access with short-lived tokens.
+
 ## Security Warnings
 
 - Never commit an Unseal Key, Root Token, application token, or real password.
@@ -131,7 +137,8 @@ vault/
 ├── day-3.md
 ├── day-4.md
 ├── day-5.md
-└── day-6.md
+├── day-6.md
+└── day-7.md
 ```
 
 ## Official References
