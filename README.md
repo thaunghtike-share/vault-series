@@ -1,6 +1,6 @@
 # HashiCorp Vault Series
 
-This folder contains lesson notes and hands-on labs for the HashiCorp Vault video series. The lessons cover Vault fundamentals, setting up a local server, managing KV v2 secrets, configuring Userpass authentication, controlling access with Vault policies, and managing tokens.
+This folder contains lesson notes and hands-on labs for the HashiCorp Vault video series. The lessons cover Vault fundamentals, setting up a local server, managing KV v2 secrets, controlling access with Vault policies, managing tokens, and authenticating with Userpass and AppRole.
 
 > Keep the HTTP configuration, root token, and sample credentials in these notes confined to the local training lab.
 
@@ -15,6 +15,7 @@ This folder contains lesson notes and hands-on labs for the HashiCorp Vault vide
 | Day 5 | Enable Userpass authentication and log in as a local user | [Notes](./day-5.md) |
 | Day 6 | Create and test Vault policies that grant development access and deny production access | [Notes](./day-6.md) |
 | Day 7 | Create, inspect, renew, and revoke Vault tokens, and test token expiration | [Notes](./day-7.md) |
+| Day 8 | Authenticate an application with AppRole and test the issued token's access | [Notes](./day-8.md) |
 
 ## What You Will Learn
 
@@ -27,6 +28,7 @@ This folder contains lesson notes and hands-on labs for the HashiCorp Vault vide
 - How to enable the Userpass authentication method and create a user
 - How to assign a policy to a Userpass account, verify its token capabilities, and remove delete access
 - How to issue short-lived tokens, check their remaining lifetime, and test access after expiration
+- How to configure an AppRole, authenticate with a Role ID and a Secret ID, and verify the issued token's permissions
 - Why production workloads should use scoped policies and authentication instead of the Root Token
 
 ## Prerequisites
@@ -56,6 +58,8 @@ Day 5: Userpass authentication
 Day 6: Vault policies and access control
    ↓
 Day 7: Vault token management
+   ↓
+Day 8: AppRole authentication
 ```
 
 For each lesson:
@@ -118,6 +122,8 @@ Day 5 creates a `developer` user with Userpass. Day 6 assigns a policy to that a
 
 Day 7 reuses the `developer` account, `developer-policy`, and the development database secret from Day 6 to test access with short-lived tokens.
 
+Day 8 applies the Day 6 `developer-policy` to the `dev-app` AppRole. The lab verifies that its token can read the development database secret and is denied access to the production database secret.
+
 ## Security Warnings
 
 - Never commit an Unseal Key, Root Token, application token, or real password.
@@ -138,7 +144,8 @@ vault/
 ├── day-4.md
 ├── day-5.md
 ├── day-6.md
-└── day-7.md
+├── day-7.md
+└── day-8.md
 ```
 
 ## Official References
