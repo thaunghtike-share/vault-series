@@ -17,6 +17,7 @@ This folder contains lesson notes and hands-on labs for the HashiCorp Vault vide
 | Day 7 | Create, inspect, renew, and revoke Vault tokens, and test token expiration | [Notes](./day-7.md) |
 | Day 8 | Authenticate an application with AppRole and test the issued token's access | [Notes](./day-8.md) |
 | Day 9 | Deliver an AppRole Secret ID with a single-use wrapping token | [Notes](./day-9.md) |
+| Day 10 | AppRole response wrapping (same lab as Day 9) | [Notes](./day-10.md) |
 
 ## What You Will Learn
 
@@ -64,6 +65,8 @@ Day 7: Vault token management
 Day 8: AppRole authentication
    ↓
 Day 9: Response wrapping
+   ↓
+Day 10: Response wrapping (same lab as Day 9)
 ```
 
 For each lesson:
@@ -152,7 +155,8 @@ vault/
 ├── day-6.md
 ├── day-7.md
 ├── day-8.md
-└── day-9.md
+├── day-9.md
+└── day-10.md
 ```
 
 ## Official References
